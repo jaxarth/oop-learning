@@ -1,14 +1,31 @@
 package org.example;
 
 import java.util.ArrayList;
+import java.util.Dictionary;
+import java.util.Hashtable;
 import java.util.List;
 
 public class LibraryCatalog
 {
     List<Book> bookList = new ArrayList<>();
+    Dictionary<Integer, String> rentedBooks = new Hashtable<>();
 
-    public void rentItem() {
+    public void rentItem(Integer rentedBookId, String renterName) {
+        rentedBooks.put(rentedBookId, renterName);
+        System.out.println(rentedBookId + " has rented by: "+ renterName);
+    }
+    public void showRentedBooks() {
+        System.out.println(rentedBooks);
+    }
 
+    public void returnItem(Integer rentedBookId) {
+        for(Book i : bookList){
+            if (i.bookId.equals(rentedBookId)){
+                rentedBooks.remove(i.bookId);
+                return;
+            }
+        }
+        System.out.println("Cannot find a book with this book ID: "+ rentedBookId);
     }
 
     public void removeItem(Book book) {
