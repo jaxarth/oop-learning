@@ -7,64 +7,63 @@ import java.util.List;
 
 public class LibraryCatalog
 {
-    List<Book> bookList = new ArrayList<>();
-    Dictionary<Integer, String> rentedBooks = new Hashtable<>();
+    List<LibraryItem> itemList = new ArrayList<>();
+    Dictionary<Integer, String> rentedItems = new Hashtable<>();
 
-    public void rentItem(Integer rentedBookId, String renterName) {
-        rentedBooks.put(rentedBookId, renterName);
-        System.out.println(rentedBookId + " has rented by: "+ renterName);
+    public void rentItem(Integer rentedItemId, String renterName) {
+        rentedItems.put(rentedItemId, renterName);
+        System.out.println(rentedItemId + " has rented by: "+ renterName);
     }
-    public void showRentedBooks() {
-        System.out.println(rentedBooks);
+    public void showRentedItems() {
+        System.out.println(rentedItems);
     }
 
-    public void returnItem(Integer rentedBookId) {
-        for(Book i : bookList){
-            if (i.bookId.equals(rentedBookId)){
-                rentedBooks.remove(i.bookId);
+    public void returnItem(Integer rentedItemId) {
+        for(LibraryItem i : itemList){
+            if (i.itemId.equals(rentedItemId)){
+                rentedItems.remove(i.itemId);
                 return;
             }
         }
-        System.out.println("Cannot find a book with this book ID: "+ rentedBookId);
+        System.out.println("Cannot find a book with this book ID: "+ rentedItemId);
     }
 
-    public void removeItem(Book book) {
-        bookList.remove(book);
+    public void removeItem(LibraryItem item) {
+        itemList.remove(item);
     }
 
-    public void addItem(Book newBook) {
-        bookList.add(newBook);
+    public void addItem(LibraryItem newItem) {itemList.add(newItem);
     }
 
     public void showInventory() {
-        System.out.println(bookList);
+        System.out.println(itemList);
     }
-    public void searchByTitle(String name){
-        List<Book> checkedBooks = new ArrayList<>();
-        for (Book i : bookList){
-            if (name.equals(i.title)){
-                checkedBooks.add(i);
+    public void searchByName(String name){
+        List<LibraryItem> checkedItems = new ArrayList<>();
+        for(LibraryItem i : itemList){
+            if (i.itemName.equals(name)){
+                checkedItems.add(i);
             }
-        }
-        if(checkedBooks.isEmpty()){
-            System.out.println("Cannot find any books by this book name: "+ name);
+        if(checkedItems.isEmpty()){
+            System.out.println("Cannot find any item with this name: "+ name);
         }
         else{
-            System.out.println(checkedBooks);
-        }
-    }
-    public void searchByAuthor(String authorName){
-        List<Book> checkedBooks = new ArrayList<>();
-        for (Book i : bookList){
-            if (authorName.equals(i.author)){
-                checkedBooks.add(i);
+            System.out.println(checkedItems);
             }
         }
-        if(checkedBooks.isEmpty()){
-            System.out.println("Cannot find any books for this author: "+ authorName);
+    }
+    public void searchByCreator(String authorName){
+        List<LibraryItem> checkedItems = new ArrayList<>();
+        for (LibraryItem i : itemList){
+            if (authorName.equals(i.itemCreatorName)){
+                checkedItems.add(i);
+            }
+        }
+        if(checkedItems.isEmpty()){
+            System.out.println("Cannot find any book for this author: "+ authorName);
         }
         else{
-            System.out.println(checkedBooks);
+            System.out.println(checkedItems);
         }
     }
 }
