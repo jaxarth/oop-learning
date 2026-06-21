@@ -2,7 +2,7 @@ package org.example;
 
 import java.util.Objects;
 
-public class LibraryItem {
+public abstract class LibraryItem {
     private static Integer nextId = 1;
     Integer itemId;
     String itemName;
